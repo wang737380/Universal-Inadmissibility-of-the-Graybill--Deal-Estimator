@@ -13,14 +13,17 @@ For two groups, the paper characterizes which rules whose weights depend only on
 
 ## Reproduce a certified result
 
-The supplementary material includes coefficient tables, directed-rounding certificates, Python verification scripts, and reported risk values. For sample sizes $(n_1,n_2)=(3,7)$, the same rule strictly improves on Graybill–Deal across the full parameter space and reduces MSE by more than **10.27%** throughout $\rho\in[0.98,0.999]$, where $\rho$ is the first sample mean’s variance divided by the sum of the two sample-mean variances.
+The supplementary material includes coefficient tables, directed-rounding certificates, Python verification scripts, and reported risk values. for sample sizes $(n_1,n_2)=(3,7)$, the same rule strictly improves on Graybill–Deal across the full parameter space. It reduces MSE by more than **10.27%** throughout $\rho\in[0.98,0.999]$. At $\rho=0.999$, it reduces MSE by **42.08%** and removes **84.89%** of Graybill–Deal’s excess MSE over the known-variance oracle.
 
-To verify the uniform MSE bound, run the following from the repository root with Python 3.10 or later.
+Here $\rho$ is the first sample mean’s variance divided by the sum of the two sample-mean variances. The supplementary material includes the coefficient tables, directed-rounding certificates, Python verification scripts, and reported risk values.
+
+To verify the uniform bound and reproduce the pointwise result, run the following from the repository root with Python 3.10 or later.
 
 ```sh
 python -m pip install numpy
 cd supplementary
 python gains.py rule_1_3_broad.json --order 30 --uniform-gain 0.98 0.999 10.27
+python gains.py rule_1_3_broad.json --order 30 --extra 0.999 --output risk_3_7.csv
 ```
 
-See the [supplementary README](supplementary/README.md) for the global domination certificates, pointwise MSE calculations, and finite-prior dual bounds.
+See the [supplementary README](supplementary/README.md) for the global domination certificates and finite-prior dual bounds.
